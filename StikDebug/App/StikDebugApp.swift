@@ -18,10 +18,12 @@ struct StikDebugApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
-                .task {
-                    await downloadMissingDeveloperDiskImageFiles()
-                }
+            LicenseGate {
+                MainTabView()
+                    .task {
+                        await downloadMissingDeveloperDiskImageFiles()
+                    }
+            }
                 .onChange(of: scenePhase) { _, newPhase in
                     handleScenePhaseChange(newPhase)
                 }

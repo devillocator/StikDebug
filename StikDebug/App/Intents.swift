@@ -148,6 +148,7 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        guard LicenseManager.sessionUnlocked else { throw LicenseManager.LockedError() }
         guard let bundleID = app?.id else {
             return .result(value: "Select an app to enable JIT for.")
         }
@@ -225,6 +226,7 @@ struct KillProcessIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        guard LicenseManager.sessionUnlocked else { throw LicenseManager.LockedError() }
         let targetPID: Int
         let targetName: String
 
