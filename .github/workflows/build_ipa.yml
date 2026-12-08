@@ -19,7 +19,7 @@ jobs:
       github.ref_type == 'tag' ||
       github.repository != 'StikDebug/StikDebug' ||
       github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: macos-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
     env:
@@ -29,10 +29,13 @@ jobs:
       - name: 1. Fetch Source Code
         uses: actions/checkout@v6
 
+      - name: List installed Xcode versions
+        run: ls -d /Applications/Xcode* || true
+
       - name: 2. Configure Xcode Environment
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27'
+          xcode-version: latest
 
       - name: 3. Compile Project Archive
         run: |
