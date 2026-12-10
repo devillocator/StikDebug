@@ -134,8 +134,8 @@ struct RunningProcessQuery: EntityStringQuery {
 struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
     static var title: LocalizedStringResource = "Enable JIT"
     static var description = IntentDescription(
-        "Enables JIT compilation for an installed app using StikDebug.",
-        categoryName: "StikDebug"
+        "Enables JIT compilation for an installed app using Chocker.",
+        categoryName: "Chocker"
     )
     static var openAppWhenRun: Bool = true
 
@@ -148,6 +148,7 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        guard LicenseManager.sessionUnlocked else { throw LicenseManager.LockedError() }
         guard let bundleID = app?.id else {
             return .result(value: "Select an app to enable JIT for.")
         }
@@ -208,8 +209,8 @@ struct EnableJITIntent: AppIntent, ForegroundContinuableIntent {
 struct KillProcessIntent: AppIntent {
     static var title: LocalizedStringResource = "Kill Process"
     static var description = IntentDescription(
-        "Terminates a running process on the device using StikDebug.",
-        categoryName: "StikDebug"
+        "Terminates a running process on the device using Chocker.",
+        categoryName: "Chocker"
     )
     static var openAppWhenRun: Bool = false
 
@@ -225,6 +226,7 @@ struct KillProcessIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        guard LicenseManager.sessionUnlocked else { throw LicenseManager.LockedError() }
         let targetPID: Int
         let targetName: String
 

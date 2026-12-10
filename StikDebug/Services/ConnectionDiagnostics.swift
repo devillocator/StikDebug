@@ -61,7 +61,7 @@ struct ConnectionDiagnosis: Equatable {
         switch problem {
         case .pairingFile, .pairingRejected:
             if #available(iOS 27.0, *) {
-                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device in StikDebug.")
+                return String(localized: "Generate and place a new pairing file using Settings → Pair a Device in Chocker.")
             }
             return String(localized: "Generate and place a new pairing file using iloader.")
         case .invalidAddress:
@@ -77,7 +77,7 @@ struct ConnectionDiagnosis: Equatable {
         case .networkUnavailable:
             return String(localized: "Disable Airplane Mode by swiping down from the top-right corner of your screen and tapping the airplane icon, then return here.")
         case .noVPN:
-            return String(localized: "Connect LocalDevVPN, then return to StikDebug and try again.")
+            return String(localized: "Connect LocalDevVPN, then return to Chocker and try again.")
         case .vpnUnresponsive:
             return String(localized: "Connect the VPN, then return here.")
         case .serviceUnreachable:
@@ -169,7 +169,7 @@ enum ConnectionDiagnostics {
     static func connectedNotice(targetIP: String, conditions: NetworkConditions?) -> String? {
         guard targetIP == DeviceConnectionContext.defaultTargetIPAddress,
               let conditions, !conditions.wifi, !conditions.cellular else { return nil }
-        return String(localized: "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, StikDebug will remain connected.")
+        return String(localized: "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, Chocker will remain connected.")
     }
 
     static func networkConditions() -> NetworkConditions? {

@@ -80,11 +80,11 @@ struct OnDevicePairingView: View {
                     guideStep(1, "Open Settings on the device being paired.")
                     guideStep(2, "Go to Privacy & Security › Developer Mode.")
                     guideStep(3, "Tap Pair with \(service.hostname).")
-                    guideStep(4, "Enter the code shown by StikDebug or in its notification.")
+                    guideStep(4, "Enter the code shown by Chocker or in its notification.")
                 } header: {
                     Text("On the iPhone or iPad")
                 } footer: {
-                    Text("For this device, StikDebug stays active while you open Settings. For another device, keep this screen open to see its code.")
+                    Text("For this device, Chocker stays active while you open Settings. For another device, keep this screen open to see its code.")
                 }
             }
             cancelSection
@@ -151,7 +151,7 @@ struct OnDevicePairingView: View {
                         .foregroundStyle(.secondary)
                 }
                 if isLocal {
-                    Label("Now used by StikDebug", systemImage: "checkmark.circle.fill")
+                    Label("Now used by Chocker", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                 }
             }
@@ -170,7 +170,7 @@ struct OnDevicePairingView: View {
                 }
             } footer: {
                 Text(isLocal
-                     ? "The pairing file is saved in StikDebug. You can also place it in a supported app or export it."
+                     ? "The pairing file is saved in Chocker. You can also place it in a supported app or export it."
                      : "You can place this pairing file in a supported app on the paired device or export it.")
             }
 
