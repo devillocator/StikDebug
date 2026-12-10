@@ -7,7 +7,7 @@ import SwiftUI
 import UIKit
 
 private enum SettingsLinks {
-    static let githubStars = URL(string: "https://github.com/StikDebug/StikDebug")!
+    static let githubStars = URL(string: "https://github.com/devillocator/StikDebug")!
     static let pairingFileGuide = URL(string: "https://github.com/StikDebug/StikDebug/blob/main/PAIRING.md")!
     static let discord = URL(string: "https://discord.gg/qahjXNTDwS")!
 }
