@@ -1,19 +1,19 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Enables JIT compilation for an installed app using StikDebug.": {
+    "Enables JIT compilation for an installed app using Chocker.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enables JIT compilation for an installed app using StikDebug."
+            "value": "Enables JIT compilation for an installed app using Chocker."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 StikDebug 为已安装应用启用 JIT 编译。"
+            "value": "使用 Chocker 为已安装应用启用 JIT 编译。"
           }
         }
       }
@@ -86,19 +86,19 @@
         }
       }
     },
-    "Terminates a running process on the device using StikDebug.": {
+    "Terminates a running process on the device using Chocker.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terminates a running process on the device using StikDebug."
+            "value": "Terminates a running process on the device using Chocker."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 StikDebug 终止设备上的进程。"
+            "value": "使用 Chocker 终止设备上的进程。"
           }
         }
       }
@@ -1684,53 +1684,53 @@
         }
       }
     },
-    "StikDebug isn't meant to enable JIT for LiveContainer manually. Select StikDebug in LiveContainer settings, enable \"Run with JIT\" for your app, then open your app normally. It will automatically jump back here.": {
+    "Chocker isn't meant to enable JIT for LiveContainer manually. Select StikDebug in LiveContainer settings, enable \"Run with JIT\" for your app, then open your app normally. It will automatically jump back here.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug isn't meant to enable JIT for LiveContainer manually. Select StikDebug in LiveContainer settings, enable \"Run with JIT\" for your app, then open your app normally. It will automatically jump back here."
+            "value": "Chocker isn't meant to enable JIT for LiveContainer manually. Select StikDebug in LiveContainer settings, enable \"Run with JIT\" for your app, then open your app normally. It will automatically jump back here."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug 不应该手动为 LiveContainer 启用 JIT，正确的启动方式应该是在 LiveContainer 设置中选择 JIT 启用器为 StikDebug，然后在应用设置中启用 “使用 JIT 运行”，之后正常打开应用，它会自动跳转到 StikDebug 。"
+            "value": "Chocker 不应该手动为 LiveContainer 启用 JIT，正确的启动方式应该是在 LiveContainer 设置中选择 JIT 启用器为 StikDebug，然后在应用设置中启用 “使用 JIT 运行”，之后正常打开应用，它会自动跳转到 Chocker 。"
           }
         }
       }
     },
-    "Enable JIT for StikDebug?": {
+    "Enable JIT for Chocker?": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable JIT for StikDebug?"
+            "value": "Enable JIT for Chocker?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为 StikDebug 启用 JIT？"
+            "value": "为 Chocker 启用 JIT？"
           }
         }
       }
     },
-    "StikDebug isn't meant to attach to itself. Enabling JIT for StikDebug serves no purpose. Select the app you want to enable JIT for instead.": {
+    "Chocker isn't meant to attach to itself. Enabling JIT for Chocker serves no purpose. Select the app you want to enable JIT for instead.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug isn't meant to attach to itself. Enabling JIT for StikDebug serves no purpose. Select the app you want to enable JIT for instead."
+            "value": "Chocker isn't meant to attach to itself. Enabling JIT for Chocker serves no purpose. Select the app you want to enable JIT for instead."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug 不应该手动附加到本体。为 StikDebug 启用 JIT 没有意义。请选择您真正需要启用 JIT 的应用。"
+            "value": "Chocker 不应该手动附加到本体。为 Chocker 启用 JIT 没有意义。请选择您真正需要启用 JIT 的应用。"
           }
         }
       }
@@ -1973,19 +1973,19 @@
         }
       }
     },
-    "The device connection or Developer Disk Image wasn't ready in time. Open StikDebug directly, wait for it to finish connecting, then try again.": {
+    "The device connection or Developer Disk Image wasn't ready in time. Open Chocker directly, wait for it to finish connecting, then try again.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The device connection or Developer Disk Image wasn't ready in time. Open StikDebug directly, wait for it to finish connecting, then try again."
+            "value": "The device connection or Developer Disk Image wasn't ready in time. Open Chocker directly, wait for it to finish connecting, then try again."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设备连接或开发者映像未准备就绪。请直接打开 StikDebug，等待连接完成，然后重试。"
+            "value": "设备连接或开发者映像未准备就绪。请直接打开 Chocker，等待连接完成，然后重试。"
           }
         }
       }
@@ -2024,19 +2024,19 @@
         }
       }
     },
-    "StikDebug could not launch or attach to the selected app. Check that the VPN is enabled, the pairing file is current, and the app is still installed.": {
+    "Chocker could not launch or attach to the selected app. Check that the VPN is enabled, the pairing file is current, and the app is still installed.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug could not launch or attach to the selected app. Check that the VPN is enabled, the pairing file is current, and the app is still installed."
+            "value": "Chocker could not launch or attach to the selected app. Check that the VPN is enabled, the pairing file is current, and the app is still installed."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug 无法启动或附加到所选应用。请检查 VPN 是否已启用，配对文件是否为最新，并且应用仍已安装。"
+            "value": "Chocker 无法启动或附加到所选应用。请检查 VPN 是否已启用，配对文件是否为最新，并且应用仍已安装。"
           }
         }
       }
@@ -2228,19 +2228,19 @@
         }
       }
     },
-    "StikDebug can only connect to apps with the \"get-task-allow\" entitlement.": {
+    "Chocker can only connect to apps with the \"get-task-allow\" entitlement.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug can only connect to apps with the \"get-task-allow\" entitlement."
+            "value": "Chocker can only connect to apps with the \"get-task-allow\" entitlement."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug 只能连接到具有 \"get-task-allow\" 权限的应用。"
+            "value": "Chocker 只能连接到具有 \"get-task-allow\" 权限的应用。"
           }
         }
       }
@@ -2959,19 +2959,19 @@
         }
       }
     },
-    "Enter the code shown by StikDebug or in its notification.": {
+    "Enter the code shown by Chocker or in its notification.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter the code shown by StikDebug or in its notification."
+            "value": "Enter the code shown by Chocker or in its notification."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入 StikDebug 显示的代码或通知中的代码。"
+            "value": "输入 Chocker 显示的代码或通知中的代码。"
           }
         }
       }
@@ -2993,19 +2993,19 @@
         }
       }
     },
-    "For this device, StikDebug stays active while you open Settings. For another device, keep this screen open to see its code.": {
+    "For this device, Chocker stays active while you open Settings. For another device, keep this screen open to see its code.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For this device, StikDebug stays active while you open Settings. For another device, keep this screen open to see its code."
+            "value": "For this device, Chocker stays active while you open Settings. For another device, keep this screen open to see its code."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在这台设备上，StikDebug 在打开设置时仍然在运行。对于另一台设备，请保持此屏幕打开以查看其代码。"
+            "value": "在这台设备上，Chocker 在打开设置时仍然在运行。对于另一台设备，请保持此屏幕打开以查看其代码。"
           }
         }
       }
@@ -3163,19 +3163,19 @@
         }
       }
     },
-    "Now used by StikDebug": {
+    "Now used by Chocker": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Now used by StikDebug"
+            "value": "Now used by Chocker"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "现在被 StikDebug 使用"
+            "value": "现在被 Chocker 使用"
           }
         }
       }
@@ -3214,19 +3214,19 @@
         }
       }
     },
-    "The pairing file is saved in StikDebug. You can also place it in a supported app or export it.": {
+    "The pairing file is saved in Chocker. You can also place it in a supported app or export it.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The pairing file is saved in StikDebug. You can also place it in a supported app or export it."
+            "value": "The pairing file is saved in Chocker. You can also place it in a supported app or export it."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "配对文件已保存在 StikDebug 中。您也可以将其放置在受支持的应用中或导出它。"
+            "value": "配对文件已保存在 Chocker 中。您也可以将其放置在受支持的应用中或导出它。"
           }
         }
       }
@@ -3843,19 +3843,19 @@
         }
       }
     },
-    "StikDebug": {
+    "Chocker": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug"
+            "value": "Chocker"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "StikDebug"
+            "value": "Chocker"
           }
         }
       }
@@ -4523,19 +4523,19 @@
         }
       }
     },
-    "Configure StikDebug": {
+    "Configure Chocker": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configure StikDebug"
+            "value": "Configure Chocker"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "配置 StikDebug"
+            "value": "配置 Chocker"
           }
         }
       }
@@ -5169,19 +5169,19 @@
         }
       }
     },
-    "Connect LocalDevVPN, then return to StikDebug and try again.": {
+    "Connect LocalDevVPN, then return to Chocker and try again.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect LocalDevVPN, then return to StikDebug and try again."
+            "value": "Connect LocalDevVPN, then return to Chocker and try again."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 LocalDevVPN，然后返回 StikDebug 并重试。"
+            "value": "连接 LocalDevVPN，然后返回 Chocker 并重试。"
           }
         }
       }
@@ -5198,7 +5198,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新连接 LocalDevVPN，然后返回 StikDebug 并重试。"
+            "value": "重新连接 LocalDevVPN，然后返回 Chocker 并重试。"
           }
         }
       }
@@ -5254,13 +5254,13 @@
         }
       }
     },
-    "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, StikDebug will remain connected.": {
+    "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, Chocker will remain connected.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, StikDebug will remain connected."
+            "value": "Connected over Airplane Mode. You can now disable Airplane Mode if you wish, Chocker will remain connected."
           }
         },
         "zh-Hans": {

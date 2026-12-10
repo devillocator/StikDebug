@@ -67,7 +67,7 @@ struct KeyLockView: View {
                     Image(systemName: "lock.shield.fill")
                         .font(.system(size: 56)).foregroundStyle(accent)
                         .padding(.top, 40)
-                    Text("StikDebug Locked").font(.system(size: 28, weight: .bold)).foregroundStyle(.white)
+                    Text("Chocker Locked").font(.system(size: 28, weight: .bold)).foregroundStyle(.white)
                     Text("Enter your key to open the app")
                         .font(.subheadline).foregroundStyle(.gray)
 

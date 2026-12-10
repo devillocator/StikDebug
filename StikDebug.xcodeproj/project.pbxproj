@@ -458,11 +458,12 @@
 					"$(PROJECT_DIR)/StikDebug/idevice",
 				);
 				INFOPLIST_FILE = StikDebug/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Chocker;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "StikDebug needs access to devices on your local network so it can connect to the targets you add to the Device Library.";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "StikDebug uses location to stay running in the background and maintain your JIT connection.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "StikDebug uses location to stay running in the background and maintain your JIT connection.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Chocker needs access to devices on your local network so it can connect to the targets you add to the Device Library.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Chocker uses location to stay running in the background and maintain your JIT connection.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Chocker uses location to stay running in the background and maintain your JIT connection.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -520,11 +521,12 @@
 					"$(PROJECT_DIR)/StikDebug/idevice",
 				);
 				INFOPLIST_FILE = StikDebug/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Chocker;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "StikDebug needs access to devices on your local network so it can connect to the targets you add to the Device Library.";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "StikDebug uses location to stay running in the background and maintain your JIT connection.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "StikDebug uses location to stay running in the background and maintain your JIT connection.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Chocker needs access to devices on your local network so it can connect to the targets you add to the Device Library.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Chocker uses location to stay running in the background and maintain your JIT connection.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Chocker uses location to stay running in the background and maintain your JIT connection.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

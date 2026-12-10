@@ -28,7 +28,7 @@ enum LicenseManager {
     nonisolated(unsafe) static var sessionUnlocked = false
 
     struct LockedError: LocalizedError {
-        var errorDescription: String? { "StikDebug is locked. Open the app and enter your key first." }
+        var errorDescription: String? { "Chocker is locked. Open the app and enter your key first." }
     }
 
     // MARK: Config (same public key + server as Horde)

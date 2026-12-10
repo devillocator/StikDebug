@@ -235,7 +235,7 @@ final class OnDevicePairingService: ObservableObject {
         var suffix = [characters[Int.random(in: 0..<26)], characters[Int.random(in: 26..<characters.count)]]
         suffix += (0..<4).map { _ in characters[Int.random(in: 0..<characters.count)] }
         suffix.shuffle()
-        return "StikDebug-\(String(suffix))"
+        return "Chocker-\(String(suffix))"
     }
 
     nonisolated private static func performPairing(
@@ -554,7 +554,7 @@ final class OnDevicePairingService: ObservableObject {
 
         if mode == .localDevice {
             let content = UNMutableNotificationContent()
-            content.title = "StikDebug pairing code"
+            content.title = "Chocker pairing code"
             content.body = "Enter \(pin) to finish pairing."
             content.sound = .default
             UNUserNotificationCenter.current().add(
