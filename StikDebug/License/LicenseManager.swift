@@ -17,7 +17,8 @@ enum LicenseState: Equatable {
     case invalidKey
     case revoked
     case expired
-    case offlineGraceExpired
+    case notRegistered
+    case serverUnreachable
 }
 
 enum LicenseManager {
@@ -40,11 +41,8 @@ enum LicenseManager {
         0xd2, 0x6d, 0xe7, 0x42, 0x53,
     ]
     static let serverURL = "https://horde-license.onrender.com"
-    /// Offline window when the server has never given an expiry for this device.
-    static let offlineGraceSeconds: TimeInterval = 3 * 24 * 3600
-
-    private static let dLastOK = "sd_lic_last_ok"
-    private static let dExpires = "sd_lic_expires"   // cached server expiry (epoch); 0 = none
+    /// The free Render server sleeps when idle and can take about 50 s to wake up.
+    static let serverTimeout: TimeInterval = 75
 
     // MARK: Device ID (matches keygen.sh / licadmin.sh)
     static func deviceID() -> String {
@@ -68,41 +66,31 @@ enum LicenseManager {
         return pub.isValidSignature(der, for: Data(deviceID().utf8))
     }
 
-    // MARK: Server check -> (status, expires); status nil = offline/unreachable
-    static func serverStatus(key: String) async -> (String?, Double?) {
-        guard let url = URL(string: serverURL + "/v1/check") else { return (nil, nil) }
-        var req = URLRequest(url: url, timeoutInterval: 8)
+    // MARK: Server check. The server decides: only "active" opens the app.
+    // There is deliberately no offline unlock, otherwise airplane mode would bypass a revoke.
+    static func serverState() async -> LicenseState {
+        guard let url = URL(string: serverURL + "/v1/check") else { return .serverUnreachable }
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: serverTimeout)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.httpBody = try? JSONSerialization.data(withJSONObject: ["device_id": deviceID(), "key": key])
-        guard let (data, _) = try? await URLSession.shared.data(for: req),
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["device_id": deviceID()])
+        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+              (resp as? HTTPURLResponse)?.statusCode == 200,
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let status = obj["status"] as? String
-        else { return (nil, nil) }
-        return (status, obj["expires"] as? Double)
-    }
-
-    private static func cacheOK(_ expires: Double?) {
-        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: dLastOK)
-        if let expires { UserDefaults.standard.set(expires, forKey: dExpires) }
-    }
-
-    /// Called every time the user types the key on the lock screen.
-    static func unlock(with key: String) async -> LicenseState {
-        guard verifyKeyLocally(key) else { return .invalidKey }
-        let (status, expires) = await serverStatus(key: key)
+        else { return .serverUnreachable }
         switch status {
+        case "active": return .active
         case "revoked": return .revoked
         case "expired": return .expired
-        case "active", "unknown":
-            cacheOK(expires); return .active
-        default: // offline: honor cached subscription window, else short grace
-            let now = Date().timeIntervalSince1970
-            let cachedExp = UserDefaults.standard.double(forKey: dExpires)
-            if cachedExp > 0 { return now < cachedExp ? .active : .expired }
-            let last = UserDefaults.standard.double(forKey: dLastOK)
-            if last == 0 { return .active }   // very first unlock while offline: allow, confirm later
-            return now - last < offlineGraceSeconds ? .active : .offlineGraceExpired
+        case "unknown": return .notRegistered
+        default: return .serverUnreachable
         }
+    }
+
+    /// Called every time the user enters the key on the lock screen.
+    static func unlock(with key: String) async -> LicenseState {
+        guard verifyKeyLocally(key) else { return .invalidKey }
+        return await serverState()
     }
 }

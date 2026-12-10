@@ -23,6 +23,21 @@ struct LicenseGate<Content: View>: View {
                 Color.black.ignoresSafeArea().zIndex(1)
             }
         }
+        .task(id: unlocked) {
+            // While open, ask the server every minute so a revoke locks the app right away.
+            // A network failure here is ignored; the next unlock needs the server anyway.
+            while unlocked {
+                try? await Task.sleep(for: .seconds(60))
+                if Task.isCancelled { return }
+                switch await LicenseManager.serverState() {
+                case .revoked, .expired, .notRegistered:
+                    if Task.isCancelled { return }
+                    LicenseManager.sessionUnlocked = false
+                    unlocked = false
+                default: break
+                }
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background: unlocked = false; hidden = false; LicenseManager.sessionUnlocked = false
@@ -100,7 +115,7 @@ struct KeyLockView: View {
                     Button(action: unlock) {
                         HStack {
                             if busy { ProgressView().tint(.white) } else { Image(systemName: "lock.open.fill") }
-                            Text(busy ? "Checking…" : "Unlock")
+                            Text(busy ? "Checking with server…" : "Unlock")
                         }
                         .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
@@ -136,7 +151,8 @@ struct KeyLockView: View {
                 onUnlock()
             case .revoked: err = "This key has been revoked by the admin."
             case .expired: err = "Access expired. Renew with the admin, then try again."
-            case .offlineGraceExpired: err = "Go online once to verify your key."
+            case .notRegistered: err = "This device is not registered. Send the Device ID to the admin."
+            case .serverUnreachable: err = "Could not reach the license server. Check your internet and try again."
             default: err = "Wrong key, or this key is not for this device."
             }
         }
