@@ -5,7 +5,7 @@
 //   - Server https://horde-license.onrender.com : POST /v1/check -> active/expired/revoked/unknown.
 // Difference from Horde: the key is NOT remembered for auto-unlock. The app asks for
 // it on every launch, and when it comes back after being in the background longer
-// than the time chosen in Settings (15 minutes by default).
+// than relockAfter (15 minutes).
 
 import Foundation
 import CryptoKit
@@ -23,8 +23,8 @@ enum LicenseState: Equatable {
 
 enum LicenseManager {
 
-    static let relockMinutesKey = "sd_relock_minutes"
-    static let defaultRelockMinutes = 15
+    /// How long the app may stay in the background before it asks for the key again.
+    static let relockAfter: Duration = .seconds(15 * 60)
 
     private static let sessionLock = NSLock()
     nonisolated(unsafe) private static var passedLockScreen = false
@@ -37,8 +37,7 @@ enum LicenseManager {
         sessionLock.withLock {
             guard passedLockScreen else { return false }
             guard let backgroundedAt else { return true }
-            let minutes = UserDefaults.standard.object(forKey: relockMinutesKey) as? Int ?? defaultRelockMinutes
-            return backgroundedAt.duration(to: .now) < .seconds(minutes * 60)
+            return backgroundedAt.duration(to: .now) < relockAfter
         }
     }
 

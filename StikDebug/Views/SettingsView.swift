@@ -16,7 +16,6 @@ struct SettingsView: View {
     @StateObject private var onDevicePairing = OnDevicePairingService.shared
     @AppStorage(UserDefaults.Keys.txmOverride) private var overrideTXMDetection = false
     @AppStorage(UserDefaults.Keys.confirmExternalJITRequests) private var confirmExternalJITRequests = true
-    @AppStorage(LicenseManager.relockMinutesKey) private var relockMinutes = LicenseManager.defaultRelockMinutes
     @AppStorage("keepAliveAudio") private var keepAliveAudio = true
     @AppStorage("keepAliveLocation") private var keepAliveLocation = true
     @AppStorage(UserDefaults.Keys.targetDeviceIP) private var targetDeviceIP = DeviceConnectionContext.defaultTargetIPAddress
@@ -69,20 +68,6 @@ struct SettingsView: View {
                     Link(destination: SettingsLinks.githubStars) {
                         Label("Star on GitHub", systemImage: "star")
                     }
-                }
-
-                Section {
-                    Picker("Ask for Key", selection: $relockMinutes) {
-                        Text("Immediately").tag(0)
-                        Text("After 5 minutes").tag(5)
-                        Text("After 15 minutes").tag(15)
-                        Text("After 1 hour").tag(60)
-                        Text("After 4 hours").tag(240)
-                    }
-                } header: {
-                    Text("Key Lock")
-                } footer: {
-                    Text("Counted from when you leave the app. Closing it from the app switcher always locks it.")
                 }
 
                 Section("Pairing File") {

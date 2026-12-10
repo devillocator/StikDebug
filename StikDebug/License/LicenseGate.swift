@@ -1,6 +1,6 @@
 // LicenseGate.swift — StikDebug key lock screen + gate.
 // The app content is only built after the first correct key, and the lock screen
-// comes back on top after the app was in the background longer than the chosen time.
+// comes back on top after the app was in the background longer than LicenseManager.relockAfter.
 
 import SwiftUI
 import UIKit
