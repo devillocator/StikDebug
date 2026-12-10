@@ -4,8 +4,8 @@
 //   - Key = base64 DER ECDSA P-256 signature over the Device ID (admin_private.pem).
 //   - Server https://horde-license.onrender.com : POST /v1/check -> active/expired/revoked/unknown.
 // Difference from Horde: the key is NOT remembered for auto-unlock. The app asks for
-// it on every launch and every time it comes back from the background, so someone
-// who knows the phone passcode still cannot open StikDebug.
+// it on every launch, and when it comes back after being in the background longer
+// than the time chosen in Settings (15 minutes by default).
 
 import Foundation
 import CryptoKit
@@ -23,9 +23,39 @@ enum LicenseState: Equatable {
 
 enum LicenseManager {
 
-    /// True only while the lock screen has been passed and the app has not gone to the background.
+    static let relockMinutesKey = "sd_relock_minutes"
+    static let defaultRelockMinutes = 15
+
+    private static let sessionLock = NSLock()
+    nonisolated(unsafe) private static var passedLockScreen = false
+    // ContinuousClock also counts while the phone sleeps and ignores changes to the date.
+    nonisolated(unsafe) private static var backgroundedAt: ContinuousClock.Instant?
+
+    /// True after the right key was entered, until the app has been in the background too long.
     /// Shortcuts intents check this so they can't be used to bypass the lock.
-    nonisolated(unsafe) static var sessionUnlocked = false
+    static var sessionUnlocked: Bool {
+        sessionLock.withLock {
+            guard passedLockScreen else { return false }
+            guard let backgroundedAt else { return true }
+            let minutes = UserDefaults.standard.object(forKey: relockMinutesKey) as? Int ?? defaultRelockMinutes
+            return backgroundedAt.duration(to: .now) < .seconds(minutes * 60)
+        }
+    }
+
+    static func setSessionUnlocked(_ unlocked: Bool) {
+        sessionLock.withLock { passedLockScreen = unlocked }
+    }
+
+    static func didEnterBackground() {
+        sessionLock.withLock { backgroundedAt = .now }
+    }
+
+    /// Call when the app is coming back. Returns false if the key is needed again.
+    static func resumeSession() -> Bool {
+        let stillUnlocked = sessionUnlocked
+        sessionLock.withLock { passedLockScreen = stillUnlocked; backgroundedAt = nil }
+        return stillUnlocked
+    }
 
     struct LockedError: LocalizedError {
         var errorDescription: String? { "Chocker is locked. Open the app and enter your key first." }

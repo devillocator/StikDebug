@@ -1,6 +1,6 @@
 // LicenseGate.swift — StikDebug key lock screen + gate.
 // The app content is only built after the first correct key, and the lock screen
-// comes back on top every time the app goes to the background.
+// comes back on top after the app was in the background longer than the chosen time.
 
 import SwiftUI
 import UIKit
@@ -16,7 +16,7 @@ struct LicenseGate<Content: View>: View {
         ZStack {
             if everUnlocked { content() }
             if !unlocked {
-                KeyLockView { unlocked = true; everUnlocked = true; LicenseManager.sessionUnlocked = true }
+                KeyLockView { unlocked = true; everUnlocked = true; LicenseManager.setSessionUnlocked(true) }
                     .transition(.opacity)
                     .zIndex(1)
             } else if hidden {
@@ -32,7 +32,7 @@ struct LicenseGate<Content: View>: View {
                 switch await LicenseManager.serverState() {
                 case .revoked, .expired, .notRegistered:
                     if Task.isCancelled { return }
-                    LicenseManager.sessionUnlocked = false
+                    LicenseManager.setSessionUnlocked(false)
                     unlocked = false
                 default: break
                 }
@@ -40,9 +40,15 @@ struct LicenseGate<Content: View>: View {
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background: unlocked = false; hidden = false; LicenseManager.sessionUnlocked = false
-            case .inactive: hidden = true
-            case .active: hidden = false
+            case .background:
+                hidden = true
+                LicenseManager.didEnterBackground()
+            case .inactive:
+                hidden = true
+                if !LicenseManager.resumeSession() { unlocked = false }
+            case .active:
+                if !LicenseManager.resumeSession() { unlocked = false }
+                hidden = false
             @unknown default: break
             }
         }
